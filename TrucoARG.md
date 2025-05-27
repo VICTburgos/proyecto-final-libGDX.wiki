@@ -1,0 +1,2 @@
+#Bienvenido/a al proyecto-final-libGDX wiki!
+El siguiente trabajo tiene como objetivo principal el desarrollo de un videojuego del tradicional Truco Argentino, implementado en Java, utilizando la programación sobre redes para permitir el juego multijugador en red. Este proyecto busca simular de forma digital este popular juego de cartas, manteniendo las reglas clásicas y permitiendo una experiencia de juego fluida y entretenida para dos jugadores.
