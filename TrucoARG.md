@@ -29,7 +29,7 @@ El juego continúa hasta que el jugador pierda, mostrando al final las cartas qu
 
 ---
 
-### Modo Multijugador Online
+## Modo Multijugador Online
 Un jugador se conecta con otro para jugar en red.
 
 ## Reparto y Mecánicas Generales
