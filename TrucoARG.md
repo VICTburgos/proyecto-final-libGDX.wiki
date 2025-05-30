@@ -27,10 +27,10 @@ Si el jugador ingresa una letra incorrecta o inválida, pierde la partida y debe
 
 El juego continúa hasta que el jugador pierda, mostrando al final las cartas que logró acomodar.
 
+---
+
 ### Modo Multijugador Online
 Un jugador se conecta con otro para jugar en red.
-
----
 
 ## Reparto y Mecánicas Generales
 
