@@ -38,10 +38,12 @@ Los jugadores tendrán turnos, podrán jugar cartas y cantar jugadas como Envido
 El objetivo es alcanzar los **15 o 30 puntos** (según el modo configurado).
 
 **Lobby de espera:** menú inicial para elegir el modo de juego o crear la sala.
+![image](https://github.com/user-attachments/assets/8423e832-b38b-40c4-8148-ae6a2d6e4d65)
 
 #### 🧩 Modos de Juego
 
 **Modo local: Solitario (ordenamiento por palos)**
+![{65307F2C-6102-4FF4-B6FE-35EE396DF9AB}](https://github.com/user-attachments/assets/48793f9b-bc56-4591-a495-201020d25d8a)
 
 El jugador deberá acomodar cada carta (representada en azul) en su palo correcto, usando la inicial del palo:
 
@@ -58,6 +60,7 @@ Reglas adicionales:
 - Al final se muestran las cartas bien acomodadas.
 
 **Modo multijugador online (1 jugador se conecta a otro)**
+![{DCEC44B5-0B29-4FC1-8715-C851932076DE}](https://github.com/user-attachments/assets/06f18496-18c8-4cce-ab77-de5c8363ab0c)
 
 ##### 1. Reparto
 
@@ -178,14 +181,4 @@ A diferencia de juegos ya existentes, esta versión será:
 
 ---
 
-## ⚠️ Cambios y/o Dificultades
 
-Este juego está sujeto a cambios que aumenten la dificultad para una mejor evaluación técnica y académica.
-
----
-
-## ✅ Aprobación
-
-**Firma:** _____________________  
-**Aclaración:** _____________________  
-**Fecha:** _____________________
