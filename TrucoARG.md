@@ -1,134 +1,191 @@
+# Proyecto Final: TRUCO ARG
 
 ### Objetivo
-Desarrollar un videojuego de Truco en red, con posibilidad de jugar online (en red), o modo solitario (ordenando cartas por palos), con límite de tiempo para hacerlo dinámico. El juego estará programado en Java y podrá ejecutarse desde consola o con interfaz gráfica.
+
+Desarrollar un videojuego de **Truco en red**, con posibilidad de jugar en modo **online** o **local (solitario)**, con límite de tiempo para hacerlo dinámico.  
+El juego será programado en **Java** y se podrá ejecutar desde consola o usando una interfaz gráfica.
+
+### Alcance
+
+El proyecto incluye:
+
+- Implementación del juego de Truco clásico (con o sin Flor).
+- Juego local (solitario con límite de tiempo).
+- Juego en red (1v1).
+- Control de turnos, jugadas y cantos (Truco, Retruco, Vale Cuatro, Envido, Real Envido, Falta Envido).
+- Sistema de puntuación y determinación del ganador.
+- Interfaz.
 
 ---
 
-## Descripción
+## 📄 Descripción de la Propuesta
 
-### Tipo de Juego
-Juego de cartas 1v1, basado en el Truco Argentino tradicional. Los jugadores tendrán turnos, jugarán cartas y podrán cantar jugadas como Envido, Truco o Flor. El objetivo es alcanzar 15 o 30 puntos, según el modo configurado.
+### 🔍 Apartado de Investigación y Trabajo
 
-**Lobby de espera:** menú inicial para elegir modo de juego o crear sala.
+Se investigarán y aplicarán los siguientes temas:
 
----
+- **Sistema de red:** para la creación del modo online.
+- **Modelo del juego de Truco:** lógica de cartas, jerarquía, reglas de puntos y cantos.
+- **Diseño de interfaz:** básica por consola e interfaz gráfica.
+- **Persistencia:** uso de archivos o base de datos para guardar estadísticas o historial de partidas (si el tiempo y el conocimiento lo permiten).
 
-## Modos de Juego
+### 🎨 Apartado del Diseño del Juego
 
-### Modo Local: Solitario (Ordenamiento por palos)
-El jugador deberá acomodar cada carta (representada en azul) en su palo correcto, utilizando la letra inicial del palo:
+#### 📋 Tipo de Juego
+
+Juego de cartas 1v1, basado en el Truco Argentino tradicional.  
+Los jugadores tendrán turnos, podrán jugar cartas y cantar jugadas como Envido, Truco o Flor.  
+El objetivo es alcanzar los **15 o 30 puntos** (según el modo configurado).
+
+**Lobby de espera:** menú inicial para elegir el modo de juego o crear la sala.
+
+#### 🧩 Modos de Juego
+
+**Modo local: Solitario (ordenamiento por palos)**
+
+El jugador deberá acomodar cada carta (representada en azul) en su palo correcto, usando la inicial del palo:
 
 - BASTO = B  
 - ORO = O  
 - ESPADAS = E  
 - COPAS = C  
 
-Si el jugador ingresa una letra incorrecta o inválida, pierde la partida y debe empezar desde el principio. El tiempo para cada carta es de 7 a 10 segundos. Si no ordena a tiempo, pierde y comienza de nuevo.
+Reglas adicionales:
 
-El juego continúa hasta que el jugador pierda, mostrando al final las cartas que logró acomodar.
+- Si ingresa una letra incorrecta, pierde y debe comenzar de nuevo.
+- Tiempo por carta: 7 segundos (puede extenderse a 10 segundos).
+- Si no ordena en tiempo, pierde.
+- Al final se muestran las cartas bien acomodadas.
 
----
+**Modo multijugador online (1 jugador se conecta a otro)**
 
-## Modo Multijugador Online
-Un jugador se conecta con otro para jugar en red.
-
-## Reparto y Mecánicas Generales
+##### 1. Reparto
 
 - Cada jugador recibe 3 cartas.
-- Se determina aleatoriamente quién es mano.
-- Se juega a 15 o 30 puntos, según configuración.
-- Cantos posibles (botones en pantalla o por orden):  
-  - ENVIDO = 1  
-  - TRUCO = 2  
-  - FLOR = 3  
-  - MAZO = 4
+- Se determina quién es mano (aleatoriamente).
+- Se juega a 15 o 30 puntos.
 
----
+**Botones de canto:**
 
-## Flor (Opcional)
+- ENVIDO = 1  
+- TRUCO = 2  
+- FLOR = 3  
+- MAZO = 4  
+
+##### 2. Flor (opcional)
+
 - Jugador con 3 cartas del mismo palo canta Flor.
-- El otro puede cantar Contra Flor o Flor al Resto si tiene Flor.
-- Se define antes de cualquier otro canto (primera ronda).
+- El otro puede responder con Contra Flor o Flor al Resto.
+- Se canta antes de cualquier otro canto.
 
----
+##### 3. Envido (primera ronda)
 
-## Envido (Primera Ronda)
+Cantos posibles:
 
-**Cantos posibles (acumulables y en orden creciente):**  
 - Envido (2 puntos)  
 - Real Envido (3 puntos)  
-- Falta Envido (puntos que le faltan al rival para ganar o “las buenas”)
+- Falta Envido (puntos que le faltan al rival)
 
-**Respuestas posibles:**  
-- Quiero → se juega y se comparan tantos.  
-- No Quiero → el que cantó gana los puntos previos.
+Respuestas:
 
-Se pueden encadenar cantos (Ejemplo: Envido + Real Envido = 5 puntos). El ganador del canto se lleva los puntos.
+- **Quiero** → se comparan tantos  
+- **No Quiero** → el que cantó gana los puntos previos  
 
----
+Se pueden encadenar cantos, por ejemplo: Envido + Real Envido = 5 puntos.
 
-## Truco (Puede cantarse en cualquier momento)
+##### 4. Truco
 
-**Escalada de cantos:**  
+Cantos:
+
 - Truco (2 puntos)  
 - Retruco (3 puntos)  
 - Vale Cuatro (4 puntos)
 
-Después de cada canto:  
-- El otro dice Quiero o No Quiero.  
-- Si rechaza, el que cantó gana los puntos en juego.  
-- Si acepta, continúa la ronda con esos puntos en disputa; gana quien tenga la carta más alta.
+Respuestas:
+
+- Quiero o No Quiero  
+- Si se acepta, se juega; si se rechaza, gana el que cantó.
+
+##### 5. Juego de las Tres Manos
+
+- Se juega a mejor de 3 manos.
+- Gana quien gana 2 de las 3 manos.
+- Desempates:
+
+  - Empate en la primera → gana la segunda.  
+  - Empate en la segunda → gana quien ganó la primera.  
+  - Empate en la tercera → gana quien ganó la primera.  
+
+- Triple empate: gana la mano igual (raro).
+
+##### 6. Cantos adicionales
+
+**Irse al mazo:**  
+Si un jugador se retira, el otro suma 1 punto (2 si es en la primera ronda).
 
 ---
 
-## Juego de las Tres Manos
-
-- Se juega a mejor de tres manos (una carta por mano).
-- Gana quien gane 2 de las 3 manos.
-- En caso de empate en alguna mano:  
-  - Empate en la primera mano → gana la segunda.  
-  - Empate en la segunda mano → gana quien ganó la primera.  
-  - Empate en la tercera mano → gana quien ganó la primera.  
-  - Triple empate (raro) → gana la mano.
-
----
-
-## Cantos Adicionales
-
-- **Irse al mazo:** Un jugador se retira si cree que no puede ganar. El otro suma 1 punto (o 2 si es en la primera ronda).
-
----
-
-## Mecánicas del Juego
+### 🃏 Mecánicas del Juego
 
 - Reparto de 3 cartas por jugador.
-- Juego a mejor de 3 manos.
-- Posibilidad de cantar Truco, Envido, Real Envido, Flor, etc.
+- Se juega a mejor de 3 manos.
+- Posibilidad de cantar Truco, Envido, Real Envido, etc.
 - Sistema de respuestas (Quiero / No quiero).
 - Contador de puntos y ganador de cada mano.
-- Fin de partida cuando un jugador alcanza el puntaje pactado.
+- Fin de partida al llegar al puntaje pactado.
 
 ---
 
-## Interfaz
+### 🖥️ Interfaz
 
-- **Versión inicial:** texto en consola con menús interactivos y entradas por teclado.  
-- **Versión final:** interfaz visual con cartas, botones y mensajes en pantalla.
+- **Versión inicial:** texto en consola, menús interactivos y entrada por teclado.
+- **Versión final:** interfaz visual con cartas, botones de acción y mensajes.
 
 ---
 
-## Jugabilidad Online
+### 🕹️ Jugabilidad Online
 
-- El jugador elige modo “en red” o “de a dos” desde el menú.
+- Se elige el modo “en red” o “de a dos” desde el menú.
 - Ambos ven cartas, turnos y mensajes en tiempo real.
-- Comunicación vía botones, no chat.
+- Comunicación en tiempo real entre jugadores, sin chat (solo botones).
 
 ---
 
-## Modo Local
+### 💡 Modo Local
 
-- El jugador elige modo “solitario” u “ordenar cartas”.
-- Debe apilar cartas con límite de tiempo y competir por el mejor ranking de tiempo.
+- El jugador selecciona el modo "solitario" o "ordenar cartas".
+- Ordena cartas contra el tiempo, intentando lograr el mejor ranking.
 
 ---
 
+### 📚 Referencias de Inspiración
+
+- [Ludoteka - Truco Argentino](https://www.ludoteka.com/juegos/truco-argentino?jatorri=gp_arg32&gad_source=1&gbraid=0AAAAAD_vAjUTeAHWkxrxWzog4UofDXHWb&gclid=Cj0KCQjwtpLABhC7ARIsALBOCVrUkXy5uoo7aw0cOZ3iyIk_58M07-L_m41py0DIwyDrx0bw375DrGAaAthiEALw_wcB)
+
+- [App en Google Play](https://play.google.com/store/apps/details?id=com.juego.trucoargentino&hl=es_AR&pli=1)
+
+---
+
+## ⚒️ Aportes y Diferenciación
+
+A diferencia de juegos ya existentes, esta versión será:
+
+- Totalmente **personalizable**
+- **Adaptable** a diferentes reglas
+- Jugable **online**
+- Interfaz clara
+- Didáctica: enseña sobre redes en Java
+
+---
+
+## ⚠️ Cambios y/o Dificultades
+
+Este juego está sujeto a cambios que aumenten la dificultad para una mejor evaluación técnica y académica.
+
+---
+
+## ✅ Aprobación
+
+**Firma:** _____________________  
+**Aclaración:** _____________________  
+**Fecha:** _____________________
