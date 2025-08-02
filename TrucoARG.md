@@ -181,4 +181,166 @@ A diferencia de juegos ya existentes, esta versión será:
 
 ---
 
+## ⚒️ Decisiones de diseño
+
+- Para cumplir con lo pedido incorporé colisiones en pantalla 
+- Todo es adaptable para el modo dos jugadores ya descripto 
+- Y decidí empezar por el modo solitario que esta casi terminado faltando algunos detalles,
+
+## ⚒️ Mecánicas implementadas
+---
+
+# 🧠 Modo Solitario (Un Jugador)
+
+Este modo permite al jugador practicar el reconocimiento de los **palos de las cartas** arrastrándolas a la zona correspondiente o presionando la tecla indicada.
+
+---
+
+## 🎯 Objetivo
+
+Acomodar correctamente **40 cartas** según su palo:
+
+- **Basto**
+- **Oro**
+- **Copa**
+- **Espada**
+
+Cada vez que acertás, se suma un punto.  
+Si te equivocás, el contador de aciertos vuelve a 0 y se suma una repetición.  
+¡El objetivo es llegar a 40 aciertos sin errores!
+
+---
+
+## 🕹️ Controles
+
+| Tecla   | Acción                                                |
+|---------|--------------------------------------------------------|
+| `W`     | ESPADA                                                |
+| `A`     | BASTO                                                 |
+| `S`     | ORO                                                   |
+| `D`     | COPA                                                  |
+| `ENTER` | Confirmar si la carta está colocada en el palo correcto (zona de colisión) |
+| `ESC`   | Volver al menú principal                              |
+
+---
+
+## 🎮 Mecánica del juego
+
+1. Al iniciar, se muestra una **carta aleatoria** en el centro de la pantalla.
+2. Podés:
+   - Arrastrar la carta con el mouse hacia la zona correspondiente (ESPADA, BASTO, ORO, COPA).
+   - O bien, presionar la **tecla** que representa el palo que creés correcto.
+3. Al presionar `ENTER`, se evalúa si la carta está correctamente posicionada.
+4. Si acertás:
+   - Se suma 1 acierto.
+   - Aparece una nueva carta.
+5. Si errás:
+   - Se reinicia el contador de aciertos.
+   - Se suma 1 repetición.
+   - El mazo se reinicia.
+
+---
+
+## 🧾 Regla de Victoria
+
+- Si llegás a **40 aciertos**, aparece el mensaje:
+
+> "GANASTE, MUY BIEN COMPAÑERO"
+
+---
+
+## 🧪 Ideal para
+
+- Practicar reconocimiento de palos.
+- Entrenar rapidez mental y reflejos.
+- Jugar sin presión competitiva.
+
+---
+
+## 🛠️ Extras implementados
+
+- **HUD de estadísticas**: muestra aciertos y repeticiones.
+- **Zonas de colisión visuales** para cada palo.
+- **Entradas por teclado + mouse**, adaptado a distintos estilos de juego.
+- **Música y feedback visual/sonoro**.
+
+---
+---
+
+# 📌 Informe de Desafíos
+
+En esta sección se detallan algunos de los principales desafíos encontrados durante el desarrollo del proyecto **Truco Argentino** y las soluciones implementadas para superarlos.
+
+---
+
+## 🧱 1. Implementación de Colisiones en Modo Solitario
+
+**Desafío:**  
+Detectar correctamente si una carta fue arrastrada a la zona correspondiente según su palo (ESPADA, BASTO, ORO o COPA).
+
+**Solución:**  
+Se creó una clase llamada `ColisionesSolitario` que define zonas fijas para cada palo. Luego, se implementó una lógica de detección de colisión comparando las coordenadas de la carta con los límites de cada zona. Se agregaron feedbacks visuales y audios según el resultado.
+
+---
+
+## 🖱️ 2. Sistema de Entrada con Teclado y Mouse
+
+**Desafío:**  
+Permitir que el jugador interactúe tanto con el teclado como con el mouse (arrastrar cartas y usar teclas para confirmar o seleccionar palos).
+
+**Solución:**  
+Se implementó la clase `EntradasSolitario`, que detecta teclas específicas (`W`, `A`, `S`, `D`, `ENTER`, `ESC`). Además, se programó la función `mover()` dentro de la clase `Carta`, que permite arrastrar cartas de forma fluida con el mouse.
+
+---
+
+## ♻️ 3. Reinicio del juego al cometer errores
+
+**Desafío:**  
+Reiniciar correctamente el mazo y las estadísticas cuando el jugador se equivoca sin afectar la performance ni causar errores visuales.
+
+**Solución:**  
+Se implementó el método `reiniciarJuego()` que reinicia el contador de aciertos, suma una repetición, baraja el mazo y genera una nueva carta en la posición inicial. El HUD se actualiza automáticamente.
+
+---
+
+## 🎵 4. Gestión de música y sonidos
+
+**Desafío:**  
+Controlar la transición de música entre pantallas sin superposición ni reinicios incómodos.
+
+**Solución:**  
+Se centralizó el manejo de música en la clase `Recursos`, utilizando `.stop()`, `.play()` y `.setPosition(0)` al cambiar de pantalla. Esto asegura una transición suave y controlada.
+
+---
+
+## 📐 5. Posicionamiento visual dinámico
+
+**Desafío:**  
+Centrar elementos en pantalla y adaptarlos al tamaño de la ventana.
+
+**Solución:**  
+Se usaron cálculos con `Configuracion.ANCHO` y `Configuracion.ALTO` para posicionar elementos como las cartas o el texto, garantizando que el contenido se vea correctamente sin importar la resolución.
+
+---
+
+## 🐛 6. Manejo de errores y nulls
+
+**Desafío:**  
+Evitar errores por referencias nulas, como cuando el mazo se queda sin cartas.
+
+**Solución:**  
+Se agregaron chequeos `if (cartaActual != null)` antes de llamar a métodos como `.dibujar()` o `.mover()`, asegurando que el juego no crashee por una carta inexistente.
+
+---
+
+## ✅ Resultado
+
+Gracias a la resolución de estos desafíos, el **Modo Solitario** es ahora completamente funcional, visualmente claro, y con una jugabilidad fluida, tanto con teclado como con mouse. Además, el sistema es extensible y se puede adaptar fácilmente al modo multijugador.
+
+---
+
+
+
+
+
 
