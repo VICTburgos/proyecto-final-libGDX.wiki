@@ -335,7 +335,7 @@ Se agregaron chequeos `if (cartaActual != null)` antes de llamar a métodos como
 
 ## ✅ Resultado
 
-Gracias a la resolución de estos desafíos, el **Modo Solitario** es ahora completamente funcional, visualmente claro, y con una jugabilidad fluida, tanto con teclado como con mouse. Además, el sistema es extensible y se puede adaptar fácilmente al modo multijugador.
+Gracias a la resolución de estos desafíos, el **Modo Solitario** y el **Modo Multijugador** es ahora completamente funcional, visualmente claro, y con una jugabilidad fluida, tanto con teclado como con mouse.
 
 ---
 
